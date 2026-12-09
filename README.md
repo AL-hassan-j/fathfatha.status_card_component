@@ -1,8 +1,8 @@
-# fathfatha.status_card_component
-هذا مكون جاهز لحالة السيرفر تكدر تستخدمة مباشرة داخل موقعك 
 # بطاقة حالة الخادم
 
-مكوّن React يعرض حالة الخادم وقاعدة البيانات في بطاقة ثابتة على الشاشة. يدعم العربية والإنجليزية، ويعرض زمن الاستجابة وسجل آخر الطلبات وتفاصيل استجابة فحص الحالة.
+مكوّن React يفحص حالة خادم مشروع فضفضة وقاعدة بياناته، ويعرض النتيجة في بطاقة ثابتة على الشاشة. يعتمد على واجهة فضفضة البرمجية، ويدعم العربية والإنجليزية، ويعرض زمن الاستجابة وسجل آخر الطلبات وتفاصيل استجابة الفحص.
+
+عنوان واجهة API المستخدمة في المشروع هو `https://fathfatha-api.runasp.net/api`، ومسار فحص الحالة هو `/status` (أي `GET https://fathfatha-api.runasp.net/api/status`).
 
 ## الملفات
 
@@ -22,17 +22,19 @@ function App() {
 }
 ```
 
-يمكن تحديد مسار مختلف لفحص الحالة عبر الخاصية `url`:
+في تخطيط المشروع، يُمرّر مسار الحالة صراحةً:
 
 ```jsx
-<StatusCard url="/api/status" />
+<StatusCard url="/status" />
 ```
+
+ويمكن تحديد مسار مختلف عبر الخاصية `url`. عند عدم تمريرها، تكون القيمة الافتراضية `"/api/status"`.
 
 | الخاصية | النوع | الافتراضي | الوصف |
 | --- | --- | --- | --- |
 | `url` | `string` | `"/api/status"` | المسار الملحق بعنوان API الأساسي لإجراء الفحص. |
 
-يُركّب العنوان النهائي من `import.meta.env.VITE_API_URL` و`url`، لذا يجب ضبط متغير البيئة `VITE_API_URL` لعنوان API الأساسي في إعدادات Vite.
+يُركّب العنوان النهائي من `import.meta.env.VITE_API_URL` و`url`. ليعمل الإعداد الحالي، اضبط `VITE_API_URL=https://fathfatha-api.runasp.net/api` في بيئة Vite؛ مع `url="/status"` يصبح عنوان الطلب `https://fathfatha-api.runasp.net/api/status`.
 
 ## استجابة API المتوقعة
 
@@ -69,7 +71,9 @@ function App() {
 
 # Server Status Card
 
-A React component that displays server and database health in a fixed on-screen card. It supports Arabic and English, and shows request duration, recent request history, and status response details.
+A React component that checks the Fathfatha project's server and database health and displays the result in a fixed on-screen card. It uses the Fathfatha API, supports Arabic and English, and shows request duration, recent request history, and status response details.
+
+The API base URL used by the project is `https://fathfatha-api.runasp.net/api`; the status endpoint is `/status` (`GET https://fathfatha-api.runasp.net/api/status`).
 
 ## Files
 
@@ -89,17 +93,19 @@ function App() {
 }
 ```
 
-Pass a different status endpoint using the `url` prop:
+The project layout passes the status path explicitly:
 
 ```jsx
-<StatusCard url="/api/status" />
+<StatusCard url="/status" />
 ```
+
+You can pass a different endpoint using the `url` prop. If omitted, it defaults to `"/api/status"`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `url` | `string` | `"/api/status"` | Path appended to the API base URL for the status request. |
 
-The final URL is formed from `import.meta.env.VITE_API_URL` and `url`. Set `VITE_API_URL` to the API base URL in the Vite environment.
+The final URL is formed from `import.meta.env.VITE_API_URL` and `url`. Set `VITE_API_URL=https://fathfatha-api.runasp.net/api` in the Vite environment; with `url="/status"`, the request URL is `https://fathfatha-api.runasp.net/api/status`.
 
 ## Expected API Response
 
